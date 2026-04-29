@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>April 2026 Rideshare Tracker v3</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">April 2026</p>
+          <h1>Rideshare Tracker v3</h1>
+        </div>
+        <div class="actions">
+          <label class="file-button">
+            <input id="workbookFile" type="file" accept=".xlsx,.xls">
+            Load XLSX
+          </label>
+          <button id="downloadBtn" type="button">Download XLSX</button>
+        </div>
+      </section>
+
+      <section class="status" id="status" role="status">Loading workbook template...</section>
+
+      <section class="grid">
+        <form id="dailyForm" class="panel">
+          <div class="panel-head">
+            <h2>Daily entry</h2>
+            <span id="selectedDay">Apr 1, Wednesday</span>
+          </div>
+
+          <label>
+            Date
+            <select id="entryDate" name="entryDate"></select>
+          </label>
+
+          <div class="two-col">
+            <label>
+              Uber fares
+              <input name="uber" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+            <label>
+              Lyft fares
+              <input name="lyft" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Start odo (km)
+              <input name="startOdo" type="number" min="0" step="1" inputmode="numeric" value="0">
+            </label>
+            <label>
+              End odo (km)
+              <input name="endOdo" type="number" min="0" step="1" inputmode="numeric" value="0">
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Gas
+              <input name="gas" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+            <label>
+              Car wash
+              <input name="carWash" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Maintenance
+              <input name="maintenance" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+            <label>
+              Other expense
+              <input name="other" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+          </div>
+
+          <label>
+            Hours driven
+            <input name="hours" type="number" min="0" step="0.25" inputmode="decimal" value="0">
+          </label>
+
+          <div class="form-actions">
+            <button type="submit">Save day</button>
+            <button id="clearDayBtn" class="secondary" type="button">Clear day</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Monthly costs</h2>
+          </div>
+          <form id="monthlyForm">
+            <label>
+              Phone & data bill
+              <input name="phone" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+            <label>
+              Monthly insurance
+              <input name="insurance" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+            <label>
+              Car finance / lease
+              <input name="finance" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+            </label>
+            <button type="submit">Save monthly costs</button>
+          </form>
+
+          <div class="summary">
+            <div>
+              <span>Gross</span>
+              <strong id="grossTotal">$0.00</strong>
+            </div>
+            <div>
+              <span>Expenses</span>
+              <strong id="expenseTotal">$0.00</strong>
+            </div>
+            <div>
+              <span>Net</span>
+              <strong id="netTotal">$0.00</strong>
+            </div>
+            <div>
+              <span>Hours</span>
+              <strong id="hoursTotal">0.00</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-head">
+          <h2>Saved days</h2>
+          <button id="resetBtn" class="secondary" type="button">Reset app data</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Uber</th>
+                <th>Lyft</th>
+                <th>Distance</th>
+                <th>Expenses</th>
+                <th>Hours</th>
+                <th>Net</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
